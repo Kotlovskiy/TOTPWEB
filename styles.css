@@ -1,0 +1,250 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+button {
+    flex: 1;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #667eea;
+    color: white;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102,126,234,0.3);
+}
+
+button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #4CAF50;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #45a049;
+}
+
+.btn-secondary {
+    background: #ff9800;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #fb8c00;
+}
+
+/* TOTP Card */
+.totp-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    border: 2px solid #e9ecef;
+}
+
+.totp-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.totp-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.totp-timer {
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.totp-code-container {
+    position: relative;
+}
+
+#totpCode {
+    font-size: 32px;
+    text-align: center;
+    letter-spacing: 8px;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.totp-progress {
+    height: 4px;
+    background: #e0e0e0;
+    border-radius: 2px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.totp-hint {
+    font-size: 12px;
+    color: #868e96;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* Current TOTP Card */
+.current-totp {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    color: white;
+}
+
+.current-totp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.refresh-icon {
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.3s;
+}
+
+.refresh-icon:hover {
+    transform: rotate(180deg);
+}
+
+.current-totp-code {
+    font-size: 48px;
+    text-align: center;
+    font-family: monospace;
+    font-weight: bold;
+    letter-spacing: 10px;
+    margin: 15px 0;
+}
+
+.current-totp-timer {
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Status */
+#status {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+}
+
+#status.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+#status.error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+#status.info {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+/* Links */
+.login-link, .register-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+a {
+    color: #667eea;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
